@@ -69,7 +69,7 @@ cp -n "$REPO"/scripts/* ~/BMSi/scripts/ 2>/dev/null || true
 # Elsewhere (automatic tests) everything is done in order.
 if [ "$CODESPACES" = "true" ]; then
   bash "$REPO/.devcontainer/get_pc2_data.sh" || true   # first, so nothing can prevent it
-  bash "$REPO/.devcontainer/start_rstudio.sh" || true
+  timeout 180 bash "$REPO/.devcontainer/start_rstudio.sh" < /dev/null || true
 else
   get_release ForStudents_PC2.zip PC2_RNAseq
 fi

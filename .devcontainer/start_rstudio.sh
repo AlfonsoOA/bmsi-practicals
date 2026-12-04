@@ -3,7 +3,7 @@
 # never with sudo) and prints the address to open it. The address is the
 # forwarded one (https://...-8787.app.github.dev), which works in every browser;
 # "localhost:8787" only works with VS Code installed on the computer.
-rstudio-server start > /dev/null 2>&1 || true
+timeout 30 rstudio-server start > /dev/null 2>&1 < /dev/null || true   # never let it block the setup
 # PC2 data: (re)start their background download if they are not there yet
 bash "$(dirname "$0")/get_pc2_data.sh" || true
 # Wait until RStudio really answers (up to 2 minutes), so that "ready" means ready
