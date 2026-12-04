@@ -68,10 +68,8 @@ cp -n "$REPO"/scripts/* ~/BMSi/scripts/ 2>/dev/null || true
 # PC2 (2.1 GB) is downloaded afterwards in the background, so nobody waits for it.
 # Elsewhere (automatic tests) everything is done in order.
 if [ "$CODESPACES" = "true" ]; then
+  bash "$REPO/.devcontainer/get_pc2_data.sh" || true   # first, so nothing can prevent it
   bash "$REPO/.devcontainer/start_rstudio.sh" || true
-  setsid nohup bash -c "$(declare -f get_release); RELEASE=$RELEASE; get_release ForStudents_PC2.zip PC2_RNAseq; echo PC2 data ready" \
-    > ~/BMSi/PC2_download.log 2>&1 < /dev/null &
-  echo "PC2 data are being downloaded in the background (see ~/BMSi/PC2_download.log)."
 else
   get_release ForStudents_PC2.zip PC2_RNAseq
 fi
