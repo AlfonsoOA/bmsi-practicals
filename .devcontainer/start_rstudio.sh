@@ -3,7 +3,12 @@
 # never with sudo) and prints the address to open it. The address is the
 # forwarded one (https://...-8787.app.github.dev), which works in every browser;
 # "localhost:8787" only works with VS Code installed on the computer.
-timeout 30 rstudio-server start > /dev/null 2>&1 < /dev/null || true   # never let it block the setup
+# In the background: in this image "rstudio-server start" can stay in the foreground (it
+# is then the server itself), so waiting for it would block the setup and killing it would
+# stop RStudio (502). The loop below checks that it answers.
+if ! curl -s -o /dev/null --max-time 2 http://localhost:8787; then
+  setsid nohup rstudio-server start > /dev/null 2>&1 < /dev/null &
+fi
 # PC2 data: (re)start their background download if they are not there yet
 bash "$(dirname "$0")/get_pc2_data.sh" || true
 # Wait until RStudio really answers (up to 2 minutes), so that "ready" means ready
